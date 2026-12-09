@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health and Wellness Point | Clinic, Appointment & Wellness Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Top Info Bar -->
+  <div class="bg-brand-900 text-brand-50 text-xs py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-200"></i>
+        <span id="topbar-timings">Mon – Sat: 9:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a id="topbar-phone-link" href="tel:+919876543210" class="flex items-center gap-1.5 font-medium text-brand-100 hover:text-white transition-colors">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5 text-brand-200"></i>
+          <span>Helpline: <strong id="topbar-phone">+91 98765 43210</strong></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Name -->
+        <button onclick="switchTab('home')" class="flex items-center gap-3 text-left group">
+          <div id="header-logo-wrapper" class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-md overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span id="header-clinic-name" class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">Health & Wellness Point</span>
+            <span id="header-clinic-tagline" class="block text-[11px] sm:text-xs font-medium text-brand-700">Holistic Care • Diagnostics • Pharmacy</span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden xl:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+          <button onclick="switchTab('home')" data-nav="home" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-white text-brand-700 shadow-sm">Home</button>
+          <button onclick="switchTab('gallery')" data-nav="gallery" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Gallery</button>
+          <button onclick="switchTab('store')" data-nav="store" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Wellness Store</button>
+          <button onclick="switchTab('appointment')" data-nav="appointment" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Book Appointment</button>
+          <button onclick="switchTab('register')" data-nav="register" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Patient Register</button>
+          <button onclick="switchTab('contact')" data-nav="contact" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">Contact Us</button>
+        </nav>
+
+        <!-- Right Controls: Cart, Admin, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Cart Button -->
+          <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 font-semibold text-xs sm:text-sm border border-brand-200 transition-colors">
+            <i data-lucide="shopping-cart" class="w-4 h-4 text-brand-700"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold rounded-full bg-brand-600 text-white">0</span>
+          </button>
+
+          <!-- Admin Login / Dashboard Button -->
+          <button id="header-admin-btn" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm shadow-xs transition-colors">
+            <i data-lucide="shield-check" class="w-4 h-4 text-brand-300"></i>
+            <span id="header-admin-label">Admin</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+        <button onclick="switchTab('home'); toggleMobileMenu()" data-nav="home" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700">Home</button>
+        <button onclick="switchTab('gallery'); toggleMobileMenu()" data-nav="gallery" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">Clinic Gallery</button>
+        <button onclick="switchTab('store'); toggleMobileMenu()" data-nav="store" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">Wellness Store</button>
+        <button onclick="switchTab('appointment'); toggleMobileMenu()" data-nav="appointment" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">Book Appointment</button>
+        <button onclick="switchTab('register'); toggleMobileMenu()" data-nav="register" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">Patient Register</button>
+        <button onclick="switchTab('contact'); toggleMobileMenu()" data-nav="contact" class="nav-btn text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 hover:bg-slate-50">Contact Us</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- 1. HOME TAB -->
+    <section id="tab-home" class="tab-section space-y-12">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-800 via-brand-700 to-teal-900 text-white shadow-xl">
+        <div class="grid lg:grid-cols-12 gap-8 items-center p-6 sm:p-10 lg:p-12">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-brand-100 text-xs font-semibold border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+              Trusted Healthcare & Wellness Center
+            </div>
+            <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Aapki Sehat, Hamari Zimmedari — Complete Care Under One Roof
+            </h1>
+            <p id="hero-subtitle" class="text-brand-100 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed">
+              Online patient registration karein, experienced doctors ke saath appointment book karein, aur certified wellness products ghar baithe order karein.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('appointment')" class="px-5 py-3.5 rounded-xl bg-white text-brand-900 font-bold text-sm shadow-lg hover:bg-brand-50 transition-all inline-flex items-center gap-2">
+                <i data-lucide="calendar-check" class="w-4 h-4 text-brand-600"></i>
+                Book Appointment
+              </button>
+              <button onclick="switchTab('register')" class="px-5 py-3.5 rounded-xl bg-brand-600/80 hover:bg-brand-600 text-white font-bold text-sm border border-white/30 backdrop-blur-sm transition-all inline-flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                Patient Registration
+              </button>
+              <button onclick="switchTab('store')" class="px-5 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-sm shadow-md transition-all inline-flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                Explore Store
+              </button>
+            </div>
+          </div>
+
+          <!-- Hero Image / Banner Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border-2 border-white/20 shadow-2xl bg-brand-950/40 aspect-[4/3] relative">
+              <img id="hero-banner-img" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80" alt="Health and Wellness Point Clinic" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/0f766e/ffffff?text=Health+%26+Wellness+Point'" />
+              <div class="absolute bottom-3 left-3 right-3 bg-slate-900/80 backdrop-blur-md rounded-xl p-3 border border-white/15 flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-bold text-white" id="hero-card-name">Health & Wellness Point</p>
+                  <p class="text-[11px] text-brand-200" id="hero-card-phone">Call: +91 98765 43210</p>
+                </div>
+                <button onclick="switchTab('contact')" class="px-3 py-1.5 rounded-lg bg-brand-500 text-slate-950 font-bold text-xs">Visit Us</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">10,000+</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Happy Patients Treated</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">12+</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Experienced Specialists</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">100%</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">Certified Wellness Store</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+          <p class="text-2xl sm:text-3xl font-extrabold text-brand-700">7 Days</p>
+          <p class="text-xs sm:text-sm font-medium text-slate-600 mt-1">OPD & Pharmacy Open</p>
+        </div>
+      </div>
+
+      <!-- Services Section -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Clinical Excellence</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Our Healthcare Services</h2>
+          </div>
+          <button onclick="switchTab('appointment')" class="text-sm font-semibold text-brand-700 hover:text-brand-800">Book OPD Slot →</button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-4">
+              <i data-lucide="stethoscope" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">General Physician & OPD</h3>
+            <p class="text-sm text-slate-600">Fever, diabetes, blood pressure, thyroid, respiratory infections aur family healthcare consultation.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
+              <i data-lucide="activity" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Physiotherapy & Pain Relief</h3>
+            <p class="text-sm text-slate-600">Back pain, cervical, knee arthritis, sports injury rehabilitation aur posture correction therapy.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs hover:shadow-md transition-shadow">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+              <i data-lucide="apple" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-1.5">Nutrition & Holistic Wellness</h3>
+            <p class="text-sm text-slate-600">Weight management, PCOD/PCOS diet chart, immunity boosting aur ayurvedic lifestyle counseling.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Products & Gallery Preview -->
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-brand-50 border border-brand-200 rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold">Wellness Store</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Supplements & Health Monitors</h3>
+            <p class="text-sm text-slate-600">Doctor-recommended herbal supplements, BP monitors, aur pain relief essentials cart mein add karke order karein.</p>
+          </div>
+          <div>
+            <button onclick="switchTab('store')" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm">Shop Products →</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-brand-300 text-xs font-bold">Clinic Tour</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold">Explore Our Clinic Gallery</h3>
+            <p class="text-sm text-slate-300">Hamare modern consultation rooms, physiotherapy unit, aur health checkup camps ki photos dekhein.</p>
+          </div>
+          <div>
+            <button onclick="switchTab('gallery')" class="px-5 py-3 rounded-xl bg-white text-slate-900 hover:bg-brand-50 font-bold text-sm shadow-sm">View Photo Gallery →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALLERY TAB -->
+    <section id="tab-gallery" class="tab-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider">Photo Gallery</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Clinic Facilities & Wellness Camps</h2>
+          <p class="text-sm text-slate-600">Kisi bhi photo par click karke full screen mein dekhein.</p>
+        </div>
+        <button onclick="handleAdminButtonClick()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          Manage Gallery (Admin)
+        </button>
+      </div>
+
+      <div id="public-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. WELLNESS STORE TAB -->
+    <section id="tab-store" class="tab-section hidden space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">Wellness Pharmacy</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Health & Wellness Store</h2>
+          <p class="text-sm text-slate-600">Product details dekhein, cart mein add karein aur Clinic Pickup ya Home Delivery chunein.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="store-search" oninput="renderPublicStore()" placeholder="Search product..." class="px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white" />
+          <div id="store-category-filters" class="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+            <!-- Category pills rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div id="public-products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. BOOK APPOINTMENT TAB -->
+    <section id="tab-appointment" class="tab-section hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider">Online OPD Booking</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Book Doctor Appointment</h2>
+          <p class="text-sm text-slate-600">Apna department, date aur time slot select karein aur turant booking confirmation ID paayein.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <form onsubmit="submitAppointment(event)" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Patient Name <span class="text-red-500">*</span></label>
+                <input type="text" id="apt-name" required placeholder="Full Name" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number <span class="text-red-500">*</span></label>
+                <input type="tel" id="apt-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Department / Doctor <span class="text-red-500">*</span></label>
+                <select id="apt-dept" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                  <option value="General Physician (Dr. A. K. Verma) — ₹400">General Physician (Dr. A. K. Verma) — Fee: ₹400</option>
+                  <option value="Physiotherapy & Pain Rehab (Dr. Neha Singh) — ₹500">Physiotherapy & Pain Rehab (Dr. Neha Singh) — Fee: ₹500</option>
+                  <option value="Dietitian & Nutrition (Dt. Priya Sharma) — ₹450">Dietitian & Nutrition (Dt. Priya Sharma) — Fee: ₹450</option>
+                  <option value="Ayurveda & Holistic Care (Dr. R. Joshi) — ₹350">Ayurveda & Holistic Care (Dr. R. Joshi) — Fee: ₹350</option>
+                  <option value="Full Body Health Checkup — ₹999">Preventive Full Body Checkup — ₹999</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Preferred Date <span class="text-red-500">*</span></label>
+                <input type="date" id="apt-date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Time Slot <span class="text-red-500">*</span></label>
+                <select id="apt-slot" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                  <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                  <option value="11:30 AM - 01:00 PM">11:30 AM - 01:00 PM</option>
+                  <option value="05:00 PM - 06:30 PM">05:00 PM - 06:30 PM</option>
+                  <option value="06:30 PM - 08:00 PM">06:30 PM - 08:00 PM</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Health Issue / Symptoms (Optional)</label>
+                <textarea id="apt-notes" rows="2" placeholder="Apni samasya likhein..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all">
+              Confirm Appointment Booking
+            </button>
+          </form>
+
+          <!-- Confirmation Slip -->
+          <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <div id="apt-empty-state" class="text-center py-10 space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto">
+                <i data-lucide="ticket" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-slate-900">Appointment Token Slip</h3>
+              <p class="text-xs text-slate-500">Form submit karne ke baad aapka Booking ID aur WhatsApp confirmation link yahan dikhega.</p>
+            </div>
+            <div id="apt-confirmed-card" class="hidden space-y-4">
+              <div class="flex items-center justify-between border-b border-dashed border-slate-300 pb-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase text-emerald-600">Booking Confirmed</span>
+                  <h3 id="slip-apt-id" class="text-xl font-extrabold text-slate-900">APT-101</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Confirmed</span>
+              </div>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex justify-between"><span class="text-slate-500">Patient:</span><span id="slip-apt-name" class="font-bold">-</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Mobile:</span><span id="slip-apt-phone" class="font-bold">-</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Date & Time:</span><span id="slip-apt-time" class="font-bold text-brand-700">-</span></div>
+                <div>
+                  <span class="text-slate-500 block text-xs">Doctor / Department:</span>
+                  <span id="slip-apt-dept" class="font-semibold text-slate-900 text-xs">-</span>
+                </div>
+              </div>
+              <a id="slip-wa-btn" href="#" target="_blank" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center">
+                Send Booking on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PATIENT REGISTRATION TAB -->
+    <section id="tab-register" class="tab-section hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider">Self Registration</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">New Patient Registration</h2>
+          <p class="text-sm text-slate-600">Apni details bharkar apna Digital Patient ID (HWP-XXXX) banayein.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <form onsubmit="submitRegistration(event)" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Full Name (पूरा नाम) <span class="text-red-500">*</span></label>
+                <input type="text" id="reg-name" required placeholder="e.g., Amit Kumar" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Age (उम्र) <span class="text-red-500">*</span></label>
+                <input type="number" id="reg-age" min="0" max="120" required placeholder="e.g., 30" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Gender <span class="text-red-500">*</span></label>
+                <select id="reg-gender" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile Number <span class="text-red-500">*</span></label>
+                <input type="tel" id="reg-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Blood Group</label>
+                <select id="reg-blood" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm bg-white">
+                  <option value="Not Known">Not Known</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Address (पता) <span class="text-red-500">*</span></label>
+                <input type="text" id="reg-address" required placeholder="House No., Colony, City" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Medical History / Allergies (Optional)</label>
+                <textarea id="reg-history" rows="2" placeholder="e.g., Diabetes, BP, or None" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 outline-none text-sm"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all">
+              Register & Generate Patient ID
+            </button>
+          </form>
+
+          <!-- Digital Health Card -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-brand-950 to-teal-900 text-white rounded-3xl p-6 shadow-xl border border-brand-700/40 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div>
+                <span class="text-[10px] uppercase tracking-widest text-brand-300 font-bold">Digital Patient Card</span>
+                <h3 class="text-sm font-extrabold" id="card-clinic-title">Health & Wellness Point</h3>
+              </div>
+              <span id="reg-card-id" class="px-3 py-1 rounded-lg bg-brand-500/20 border border-brand-400/40 text-brand-200 font-mono text-xs font-bold">HWP-NEW</span>
+            </div>
+            <div class="space-y-2.5 text-sm">
+              <div>
+                <span class="text-[11px] text-slate-400 block">Patient Name</span>
+                <span id="reg-card-name" class="font-bold text-base">Not Registered Yet</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Age / Sex</span>
+                  <span id="reg-card-age" class="font-semibold text-xs">--</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Blood</span>
+                  <span id="reg-card-blood" class="font-semibold text-xs text-emerald-300">--</span>
+                </div>
+                <div>
+                  <span class="text-[11px] text-slate-400 block">Mobile</span>
+                  <span id="reg-card-phone" class="font-semibold text-xs">--</span>
+                </div>
+              </div>
+              <div>
+                <span class="text-[11px] text-slate-400 block">Address</span>
+                <span id="reg-card-address" class="text-xs text-slate-300">Complete the form to get your ID card</span>
+              </div>
+            </div>
+            <button onclick="switchTab('appointment')" class="w-full py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-slate-950 font-bold text-xs transition-colors">
+              Book Appointment Now →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT US TAB -->
+    <section id="tab-contact" class="tab-section hidden">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-800 text-xs font-bold uppercase tracking-wider">Get In Touch</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Contact & Clinic Location</h2>
+          <p class="text-sm text-slate-600">Kisi bhi jaankari, home sample collection ya emergency help ke liye seedha sampark karein.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-slate-400">Clinic Contact Number</h4>
+                <p id="contact-phone-display" class="text-lg font-extrabold text-slate-900 mt-0.5">+91 98765 43210</p>
+                <a id="contact-call-btn" href="tel:+919876543210" class="inline-block mt-1.5 text-xs font-bold text-brand-700 hover:underline">Call Now →</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-slate-400">WhatsApp Helpline</h4>
+                <p id="contact-wa-display" class="text-base font-bold text-slate-900 mt-0.5">+91 98765 43210</p>
+                <a id="contact-wa-btn" href="https://wa.me/919876543210" target="_blank" class="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+                  Chat on WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-slate-400">Email Address</h4>
+                <p id="contact-email-display" class="text-sm font-bold text-slate-900 mt-0.5">care@healthwellnesspoint.in</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-slate-400">Clinic Address</h4>
+                <p id="contact-address-display" class="text-sm font-semibold text-slate-800 mt-1 leading-relaxed">
+                  Shop No. 12, Main Market Road, Near Wellness Chowk, India
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold uppercase text-slate-400">OPD & Store Timings</h4>
+                <p id="contact-timings-display" class="text-sm font-semibold text-slate-800 mt-1">
+                  Mon – Sat: 9:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-brand-50 border border-brand-200 text-xs text-brand-900">
+              <p class="font-bold">Admin Notice:</p>
+              <p class="mt-1 text-brand-800">Phone number, address aur timings badalne ke liye upar <strong>Admin</strong> button se login karke Settings mein jayein.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ADMIN DASHBOARD TAB (PROTECTED) -->
+    <section id="tab-admin" class="tab-section hidden space-y-6">
+      <!-- Admin Header Bar -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-brand-500 text-slate-950 text-[10px] font-extrabold uppercase">Admin Control Panel</span>
+            <span class="text-xs text-slate-400">Logged in as Administrator</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">Website Settings & Management</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTab('home')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold">
+            View Live Website
+          </button>
+          <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold inline-flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Sub-Navigation -->
+      <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+        <button onclick="switchAdminSubTab('settings')" data-admintab="settings" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-600 text-white">
+          1. Clinic Logo, Banner & Contact Settings
+        </button>
+        <button onclick="switchAdminSubTab('products')" data-admintab="products" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
+          2. Products Upload & Price Update
+        </button>
+        <button onclick="switchAdminSubTab('gallery')" data-admintab="gallery" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
+          3. Gallery Photo Upload
+        </button>
+        <button onclick="switchAdminSubTab('records')" data-admintab="records" class="admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100">
+          4. Appointments, Patients & Orders
+        </button>
+      </div>
+
+      <!-- SUB-TAB A: CLINIC SETTINGS (LOGO, BANNER, CONTACT, PASSWORD) -->
+      <div id="admin-sub-settings" class="admin-sub-section grid lg:grid-cols-12 gap-6">
+        <form onsubmit="saveClinicSettings(event)" class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-3">General Settings, Branding & Contact Number</h3>
+
+          <!-- Logo & Banner Upload -->
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 space-y-3">
+              <label class="block text-xs font-bold text-slate-700">Clinic Logo Upload (कंपनी / क्लिनिक लोगो)</label>
+              <div class="flex items-center gap-3">
+                <div id="settings-logo-preview" class="w-14 h-14 rounded-xl bg-brand-600 text-white flex items-center justify-center overflow-hidden shrink-0">
+                  <i data-lucide="heart-pulse" class="w-7 h-7"></i>
+                </div>
+                <div class="flex-1">
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, 'logo')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-800 hover:file:bg-brand-200 cursor-pointer" />
+                  <button type="button" onclick="resetLogo()" class="text-[11px] text-red-600 hover:underline mt-1">Remove Custom Logo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 space-y-3">
+              <label class="block text-xs font-bold text-slate-700">Home Banner Image Upload</label>
+              <div class="flex items-center gap-3">
+                <img id="settings-banner-preview" src="" alt="Banner Preview" class="w-16 h-14 rounded-xl object-cover border border-slate-200 shrink-0" />
+                <div class="flex-1">
+                  <input type="file" accept="image/*" onchange="handleImageUpload(event, 'banner')" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-800 hover:file:bg-brand-200 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinic Info Fields -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Clinic Name</label>
+              <input type="text" id="set-clinic-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tagline / Subtitle</label>
+              <input type="text" id="set-clinic-tagline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Contact Phone Number (फ़ोन नंबर)</label>
+              <input type="text" id="set-phone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp Number (91 ke saath, e.g. 919876543210)</label>
+              <input type="text" id="set-whatsapp" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+              <input type="email" id="set-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Clinic Timings</label>
+              <input type="text" id="set-timings" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Clinic Address</label>
+              <input type="text" id="set-address" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hero Heading Text</label>
+              <input type="text" id="set-hero-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+            </div>
+          </div>
+
+          <button type="submit" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
+            Save All Settings
+          </button>
+        </form>
+
+        <!-- Admin Security Box -->
+        <div class="lg:col-span-4 space-y-6">
+          <form onsubmit="changeAdminPassword(event)" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h4 class="font-extrabold text-slate-900 text-base border-b border-slate-100 pb-2">Change Admin Password</h4>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">New Admin Username</label>
+              <input type="text" id="set-admin-user" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">New Admin Password</label>
+              <input type="text" id="set-admin-pass" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+              Update Login Credentials
+            </button>
+          </form>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 space-y-1.5">
+            <p class="font-bold">Storage Info:</p>
+            <p>Aapke dwara upload ki gayi sabhi photos, logo aur settings browser storage mein save hoti hain. Badi photos ki jagah 1MB se chhoti images upload karein taaki site fast chale.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: PRODUCT UPLOAD & PRICE UPDATE -->
+      <div id="admin-sub-products" class="admin-sub-section hidden grid lg:grid-cols-12 gap-6">
+        <!-- Add / Edit Product Form -->
+        <form onsubmit="saveProductForm(event)" class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 self-start">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 id="prod-form-heading" class="text-base font-extrabold text-slate-900">Add New Product (नया प्रोडक्ट जोड़ें)</h3>
+            <button type="button" id="cancel-edit-prod-btn" onclick="resetProductForm()" class="hidden text-xs text-red-600 font-bold hover:underline">Cancel Edit</button>
+          </div>
+
+          <input type="hidden" id="edit-prod-id" value="" />
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Name <span class="text-red-500">*</span></label>
+            <input type="text" id="prod-name" required placeholder="e.g., Herbal Immunity Drops" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Selling Price (₹) <span class="text-red-500">*</span></label>
+              <input type="number" id="prod-price" min="1" required placeholder="349" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">MRP (₹) (Optional)</label>
+              <input type="number" id="prod-mrp" min="1" placeholder="450" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Category <span class="text-red-500">*</span></label>
+            <input type="text" id="prod-category" list="cat-suggestions" required placeholder="e.g., Supplements, Devices, Pain Relief" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <datalist id="cat-suggestions">
+              <option value="Supplements"></option>
+              <option value="Devices"></option>
+              <option value="Pain Relief"></option>
+              <option value="Ayurveda"></option>
+              <option value="Skin & Care"></option>
+            </datalist>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Details & Usage (प्रोडक्ट की पूरी जानकारी) <span class="text-red-500">*</span></label>
+            <textarea id="prod-desc" rows="3" required placeholder="Product ke fayde, ingredients aur use karne ka tarika likhein..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Image Upload</label>
+            <input type="file" id="prod-image-file" accept="image/*" onchange="handleProductImageSelect(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-800 cursor-pointer" />
+            <img id="prod-image-preview" src="" alt="" class="hidden mt-2 w-20 h-20 rounded-xl object-cover border border-slate-200" />
+          </div>
+
+          <button type="submit" id="prod-submit-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm">
+            + Upload Product to Store
+          </button>
+        </form>
+
+        <!-- Existing Products Manager List -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h3 class="text-base font-extrabold text-slate-900">Manage Store Products (<span id="admin-prod-count">0</span>)</h3>
+            <span class="text-xs text-slate-500">Edit button se price & detail update karein</span>
+          </div>
+          <div id="admin-products-list" class="space-y-3 max-h-[600px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB C: GALLERY MANAGER -->
+      <div id="admin-sub-gallery" class="admin-sub-section hidden grid lg:grid-cols-12 gap-6">
+        <form onsubmit="addGalleryPhoto(event)" class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 self-start">
+          <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Upload Gallery Photo</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Photo Title / Caption <span class="text-red-500">*</span></label>
+            <input type="text" id="gal-title" required placeholder="e.g., Physiotherapy Unit / Health Camp" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Select Image <span class="text-red-500">*</span></label>
+            <input type="file" id="gal-file" accept="image/*" required onchange="handleGalleryImageSelect(event)" class="block w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-100 file:text-brand-800 cursor-pointer" />
+            <img id="gal-preview" src="" alt="" class="hidden mt-3 w-full h-36 rounded-xl object-cover border border-slate-200" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm">
+            + Add to Gallery
+          </button>
+        </form>
+
+        <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Uploaded Gallery Photos (<span id="admin-gal-count">0</span>)</h3>
+          <div id="admin-gallery-list" class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB D: APPOINTMENTS, PATIENTS & ORDERS -->
+      <div id="admin-sub-records" class="admin-sub-section hidden grid lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-extrabold text-slate-900 text-sm border-b border-slate-100 pb-2 flex justify-between">
+            <span>Booked Appointments</span>
+            <span id="admin-rec-apt-count" class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-800 text-xs">0</span>
+          </h3>
+          <div id="admin-rec-apts" class="space-y-2.5 max-h-96 overflow-y-auto text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-extrabold text-slate-900 text-sm border-b border-slate-100 pb-2 flex justify-between">
+            <span>Registered Patients</span>
+            <span id="admin-rec-pat-count" class="px-2 py-0.5 rounded-full bg-teal-100 text-teal-800 text-xs">0</span>
+          </h3>
+          <div id="admin-rec-pats" class="space-y-2.5 max-h-96 overflow-y-auto text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <h3 class="font-extrabold text-slate-900 text-sm border-b border-slate-100 pb-2 flex justify-between">
+            <span>Store Orders</span>
+            <span id="admin-rec-ord-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs">0</span>
+          </h3>
+          <div id="admin-rec-ords" class="space-y-2.5 max-h-96 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS & DRAWERS ==================== -->
+
+  <!-- 1. Admin Login Modal -->
+  <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 relative">
+      <button onclick="closeAdminLoginModal()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="text-center space-y-1.5">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-brand-300 flex items-center justify-center mx-auto">
+          <i data-lucide="lock" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900">Admin Login</h3>
+        <p class="text-xs text-slate-500">Logo, Gallery, Products & Contact Settings manage karne ke liye login karein.</p>
+      </div>
+
+      <form onsubmit="processAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Username</label>
+          <input type="text" id="login-username" required placeholder="admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:border-brand-500" />
+        </div>
+        <p id="login-error-msg" class="hidden text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-xl">Invalid username or password!</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
+          Login to Dashboard
+        </button>
+      </form>
+
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-center text-[11px] text-slate-600">
+        Default Login — User: <strong class="text-slate-900">admin</strong> | Pass: <strong class="text-slate-900">admin123</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Product Details Modal -->
+  <div id="product-detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 relative">
+      <button onclick="closeProductDetailModal()" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-white/90 text-slate-700 hover:bg-white shadow-md">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="h-56 bg-slate-100 relative">
+        <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modal-prod-cat" class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-900/80 text-white text-xs font-bold">Category</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-prod-title" class="text-xl font-extrabold text-slate-900">Product Title</h3>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="modal-prod-price" class="text-2xl font-extrabold text-brand-700">₹0</span>
+            <span id="modal-prod-mrp" class="text-sm text-slate-400 line-through"></span>
+          </div>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+          <h4 class="text-xs font-bold uppercase text-slate-400 mb-1">Product Details & Description</h4>
+          <p id="modal-prod-desc" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <button id="modal-add-cart-btn" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
+          + Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Gallery Lightbox Modal -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 bg-slate-950/90 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="max-w-3xl w-full space-y-3 text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <div class="flex items-center justify-between bg-white/10 backdrop-blur-md px-4 py-3 rounded-xl text-white">
+        <p id="lightbox-caption" class="text-sm font-bold"></p>
+        <button onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-white text-slate-900 text-xs font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Shopping Cart Slide-Over Drawer -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+      <div class="flex items-center gap-2">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-600"></i>
+        <h3 class="font-extrabold text-slate-900 text-lg">Your Wellness Cart</h3>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div id="cart-footer" class="border-t border-slate-200 p-5 bg-slate-50 space-y-4">
+      <div class="flex justify-between text-base font-extrabold text-slate-900">
+        <span>Total Payable</span>
+        <span id="cart-total-amount">₹0</span>
+      </div>
+
+      <form onsubmit="submitStoreOrder(event)" class="space-y-2.5">
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="ord-name" required placeholder="Your Name *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+          <input type="tel" id="ord-phone" required pattern="[0-9]{10}" placeholder="Mobile (10-digit) *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="ord-delivery" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="Clinic Pickup">Clinic Pickup</option>
+            <option value="Home Delivery">Home Delivery</option>
+          </select>
+          <select id="ord-payment" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="Pay at Clinic / COD">Pay at Clinic / COD</option>
+            <option value="UPI / QR Payment">UPI / QR Payment</option>
+          </select>
+        </div>
+        <input type="text" id="ord-address" placeholder="Address (if Home Delivery)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md">
+          Place Order Now
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-2">
+        <h4 id="footer-clinic-name" class="text-white font-extrabold text-lg">Health & Wellness Point</h4>
+        <p id="footer-clinic-tagline" class="text-xs text-slate-400">Holistic Care • Diagnostics • Pharmacy</p>
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <h5 class="text-white font-bold uppercase tracking-wider">Navigation</h5>
+        <ul class="space-y-1">
+          <li><button onclick="switchTab('home')" class="hover:text-brand-300">Home</button></li>
+          <li><button onclick="switchTab('gallery')" class="hover:text-brand-300">Gallery</button></li>
+          <li><button onclick="switchTab('store')" class="hover:text-brand-300">Wellness Store</button></li>
+          <li><button onclick="switchTab('appointment')" class="hover:text-brand-300">Book Appointment</button></li>
+        </ul>
+      </div>
+      <div class="space-y-1.5 text-xs">
+        <h5 class="text-white font-bold uppercase tracking-wider">Contact Details</h5>
+        <p id="footer-address" class="text-slate-400">Shop No. 12, Main Market Road, Near Wellness Chowk</p>
+        <p class="text-slate-400">Phone: <span id="footer-phone">+91 98765 43210</span></p>
+        <p class="text-slate-400">Email: <span id="footer-email">care@healthwellnesspoint.in</span></p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <h5 class="text-white font-bold uppercase tracking-wider">Clinic Admin</h5>
+        <p class="text-slate-400">Manage products, logo, gallery & clinic contact details.</p>
+        <button onclick="handleAdminButtonClick()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs inline-flex items-center gap-1.5">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          Admin Settings Login
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+      © 2026 <span id="footer-copy-name">Health & Wellness Point</span>. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Default Clinic Settings
+    const DEFAULT_SETTINGS = {
+      clinicName: 'Health & Wellness Point',
+      tagline: 'Holistic Care • Diagnostics • Pharmacy',
+      heroTitle: 'Aapki Sehat, Hamari Zimmedari — Complete Care Under One Roof',
+      phone: '+91 98765 43210',
+      whatsapp: '919876543210',
+      email: 'care@healthwellnesspoint.in',
+      timings: 'Mon – Sat: 9:00 AM – 8:00 PM | Sun: 10:00 AM – 2:00 PM',
+      address: 'Shop No. 12, Main Market Road, Near Wellness Chowk, India',
+      logoDataUrl: '',
+      bannerDataUrl: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80',
+      adminUser: 'admin',
+      adminPass: 'admin123'
+    };
+
+    // Default Wellness Products
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-101',
+        name: 'Herbal Immunity Booster Drops (30ml)',
+        category: 'Supplements',
+        price: 349,
+        mrp: 450,
+        desc: 'Shuddh Tulsi, Giloy, Haldi (Curcumin) aur Dalchini ka ark. Rozana 10 boond gungune paani mein lene se immunity majboot hoti hai.',
+        image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-102',
+        name: 'Digital Blood Pressure Monitor',
+        category: 'Devices',
+        price: 1499,
+        mrp: 1999,
+        desc: 'Automatic upper-arm BP machine bade LCD display ke saath. Ghar par accurate blood pressure aur pulse rate check karne ke liye best.',
+        image: 'https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-103',
+        name: 'Orthopedic Lumbar Back Support Cushion',
+        category: 'Pain Relief',
+        price: 899,
+        mrp: 1299,
+        desc: 'High-density memory foam cushion jo kamar dard, sciatica aur lambe samay tak baith kar kaam karne walon ko aaram deta hai.',
+        image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'prod-104',
+        name: 'Ayurvedic Joint & Muscle Relief Oil (100ml)',
+        category: 'Pain Relief',
+        price: 299,
+        mrp: 399,
+        desc: 'Mahanarayan taila aur natural herbs se bana dard nivarak tel. Ghutnon, kandhe aur gardan ke dard mein turant rahat.',
+        image: 'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    // Default Gallery Items
+    const DEFAULT_GALLERY = [
+      {
+        id: 'gal-1',
+        title: 'Modern OPD Consultation & Patient Reception',
+        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'gal-2',
+        title: 'Physiotherapy & Pain Rehabilitation Center',
+        image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'gal-3',
+        title: 'In-House Wellness Pharmacy & Herbal Store',
+        image: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // Load State from localStorage
+    let appData = {
+      settings: JSON.parse(localStorage.getItem('hwp_v2_settings')) || { ...DEFAULT_SETTINGS },
+      products: JSON.parse(localStorage.getItem('hwp_v2_products')) || [...DEFAULT_PRODUCTS],
+      gallery: JSON.parse(localStorage.getItem('hwp_v2_gallery')) || [...DEFAULT_GALLERY],
+      appointments: JSON.parse(localStorage.getItem('hwp_v2_appointments')) || [],
+      patients: JSON.parse(localStorage.getItem('hwp_v2_patients')) || [],
+      orders: JSON.parse(localStorage.getItem('hwp_v2_orders')) || [],
+      cart: JSON.parse(localStorage.getItem('hwp_v2_cart')) || [],
+      isAdminLoggedIn: sessionStorage.getItem('hwp_v2_admin') === 'true',
+      activeStoreCategory: 'All',
+      tempProductImg: '',
+      tempGalleryImg: ''
+    };
+
+    function persistData() {
+      localStorage.setItem('hwp_v2_settings', JSON.stringify(appData.settings));
+      localStorage.setItem('hwp_v2_products', JSON.stringify(appData.products));
+      localStorage.setItem('hwp_v2_gallery', JSON.stringify(appData.gallery));
+      localStorage.setItem('hwp_v2_appointments', JSON.stringify(appData.appointments));
+      localStorage.setItem('hwp_v2_patients', JSON.stringify(appData.patients));
+      localStorage.setItem('hwp_v2_orders', JSON.stringify(appData.orders));
+      localStorage.setItem('hwp_v2_cart', JSON.stringify(appData.cart));
+    }
+
+    // Toast Notification
+    function showToast(title, msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-slate-900 text-white border border-brand-500/40 rounded-2xl p-4 shadow-xl flex items-start gap-3 transition-all duration-300';
+      el.innerHTML = `
+        <div class="w-6 h-6 rounded-full bg-brand-500/20 text-brand-300 flex items-center justify-center shrink-0 text-xs font-bold">✓</div>
+        <div class="text-xs">
+          <p class="font-bold text-sm">${title}</p>
+          <p class="text-slate-300 mt-0.5">${msg}</p>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    // Apply Settings Across Entire Website
+    function applyClinicSettingsToUI() {
+      const s = appData.settings;
+      document.title = `${s.clinicName} | Clinic, Appointment & Wellness Store`;
+
+      // Header & Hero
+      document.getElementById('header-clinic-name').textContent = s.clinicName;
+      document.getElementById('header-clinic-tagline').textContent = s.tagline;
+      document.getElementById('hero-title').textContent = s.heroTitle;
+      document.getElementById('hero-card-name').textContent = s.clinicName;
+      document.getElementById('hero-card-phone').textContent = `Call: ${s.phone}`;
+      document.getElementById('card-clinic-title').textContent = s.clinicName;
+
+      // Logo rendering
+      const logoWrapper = document.getElementById('header-logo-wrapper');
+      const settingsLogoPreview = document.getElementById('settings-logo-preview');
+      if (s.logoDataUrl) {
+        logoWrapper.innerHTML = `<img src="${s.logoDataUrl}" alt="Logo" class="w-full h-full object-cover" />`;
+        settingsLogoPreview.innerHTML = `<img src="${s.logoDataUrl}" alt="Logo" class="w-full h-full object-cover" />`;
+      } else {
+        logoWrapper.innerHTML = `<i data-lucide="heart-pulse" class="w-6 h-6"></i>`;
+        settingsLogoPreview.innerHTML = `<i data-lucide="heart-pulse" class="w-7 h-7"></i>`;
+      }
+
+      // Banner image
+      if (s.bannerDataUrl) {
+        document.getElementById('hero-banner-img').src = s.bannerDataUrl;
+        document.getElementById('settings-banner-preview').src = s.bannerDataUrl;
+      }
+
+      // Topbar & Contact Info
+      document.getElementById('topbar-timings').textContent = s.timings;
+      document.getElementById('topbar-phone').textContent = s.phone;
+      document.getElementById('topbar-phone-link').href = `tel:${s.phone.replace(/\s+/g, '')}`;
+
+      document.getElementById('contact-phone-display').textContent = s.phone;
+      document.getElementById('contact-call-btn').href = `tel:${s.phone.replace(/\s+/g, '')}`;
+      document.getElementById('contact-wa-display').textContent = `+${s.whatsapp}`;
+      document.getElementById('contact-wa-btn').href = `https://wa.me/${s.whatsapp}`;
+      document.getElementById('contact-email-display').textContent = s.email;
+      document.getElementById('contact-address-display').textContent = s.address;
+      document.getElementById('contact-timings-display').textContent = s.timings;
+
+      // Footer
+      document.getElementById('footer-clinic-name').textContent = s.clinicName;
+      document.getElementById('footer-clinic-tagline').textContent = s.tagline;
+      document.getElementById('footer-address').textContent = s.address;
+      document.getElementById('footer-phone').textContent = s.phone;
+      document.getElementById('footer-email').textContent = s.email;
+      document.getElementById('footer-copy-name').textContent = s.clinicName;
+
+      // Populate Admin Settings Inputs
+      document.getElementById('set-clinic-name').value = s.clinicName;
+      document.getElementById('set-clinic-tagline').value = s.tagline;
+      document.getElementById('set-phone').value = s.phone;
+      document.getElementById('set-whatsapp').value = s.whatsapp;
+      document.getElementById('set-email').value = s.email;
+      document.getElementById('set-timings').value = s.timings;
+      document.getElementById('set-address').value = s.address;
+      document.getElementById('set-hero-title').value = s.heroTitle;
+      document.getElementById('set-admin-user').value = s.adminUser;
+      document.getElementById('set-admin-pass').value = s.adminPass;
+
+      // Admin Button Label
+      document.getElementById('header-admin-label').textContent = appData.isAdminLoggedIn ? 'Dashboard' : 'Admin';
+      lucide.createIcons();
+    }
+
+    // Navigation Tabs
+    function switchTab(tabId) {
+      if (tabId === 'admin' && !appData.isAdminLoggedIn) {
+        openAdminLoginModal();
+        return;
+      }
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.classList.add('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-brand-700', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      if (tabId === 'admin') {
+        renderAdminProductsList();
+        renderAdminGalleryList();
+        renderAdminRecords();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // ==================== ADMIN AUTHENTICATION ====================
+    function handleAdminButtonClick() {
+      if (appData.isAdminLoggedIn) {
+        switchTab('admin');
+      } else {
+        openAdminLoginModal();
+      }
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function processAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+
+      if (user === appData.settings.adminUser && pass === appData.settings.adminPass) {
+        appData.isAdminLoggedIn = true;
+        sessionStorage.setItem('hwp_v2_admin', 'true');
+        closeAdminLoginModal();
+        applyClinicSettingsToUI();
+        switchTab('admin');
+        showToast('Admin Logged In', 'Welcome to Clinic Settings & Management Dashboard.');
+      } else {
+        document.getElementById('login-error-msg').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      appData.isAdminLoggedIn = false;
+      sessionStorage.removeItem('hwp_v2_admin');
+      applyClinicSettingsToUI();
+      switchTab('home');
+      showToast('Logged Out', 'Admin session closed.');
+    }
+
+    function switchAdminSubTab(subId) {
+      document.querySelectorAll('.admin-sub-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admin-sub-${subId}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+        if (btn.dataset.admintab === subId) {
+          btn.className = 'admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-600 text-white';
+        } else {
+          btn.className = 'admin-sub-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100';
+        }
+      });
+    }
+
+    // ==================== ADMIN SETTINGS HANDLERS ====================
+    function handleImageUpload(event, targetType) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        if (targetType === 'logo') {
+          appData.settings.logoDataUrl = e.target.result;
+          document.getElementById('settings-logo-preview').innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover" />`;
+        } else if (targetType === 'banner') {
+          appData.settings.bannerDataUrl = e.target.result;
+          document.getElementById('settings-banner-preview').src = e.target.result;
+        }
+        persistData();
+        applyClinicSettingsToUI();
+        showToast('Image Updated', `${targetType === 'logo' ? 'Clinic Logo' : 'Banner Image'} updated successfully.`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogo() {
+      appData.settings.logoDataUrl = '';
+      persistData();
+      applyClinicSettingsToUI();
+      showToast('Logo Reset', 'Default clinic icon restored.');
+    }
+
+    function saveClinicSettings(e) {
+      e.preventDefault();
+      appData.settings.clinicName = document.getElementById('set-clinic-name').value.trim();
+      appData.settings.tagline = document.getElementById('set-clinic-tagline').value.trim();
+      appData.settings.phone = document.getElementById('set-phone').value.trim();
+      appData.settings.whatsapp = document.getElementById('set-whatsapp').value.trim();
+      appData.settings.email = document.getElementById('set-email').value.trim();
+      appData.settings.timings = document.getElementById('set-timings').value.trim();
+      appData.settings.address = document.getElementById('set-address').value.trim();
+      appData.settings.heroTitle = document.getElementById('set-hero-title').value.trim();
+
+      persistData();
+      applyClinicSettingsToUI();
+      showToast('Settings Saved!', 'Clinic details and contact info updated across the website.');
+    }
+
+    function changeAdminPassword(e) {
+      e.preventDefault();
+      appData.settings.adminUser = document.getElementById('set-admin-user').value.trim();
+      appData.settings.adminPass = document.getElementById('set-admin-pass').value.trim();
+      persistData();
+      showToast('Credentials Updated', 'New admin username and password saved.');
+    }
+
+    // ==================== PRODUCT MANAGER (ADMIN & PUBLIC STORE) ====================
+    function handleProductImageSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appData.tempProductImg = e.target.result;
+        const prev = document.getElementById('prod-image-preview');
+        prev.src = e.target.result;
+        prev.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProductForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = Number(document.getElementById('prod-price').value);
+      const mrp = Number(document.getElementById('prod-mrp').value) || Math.round(price * 1.25);
+      const category = document.getElementById('prod-category').value.trim();
+      const desc = document.getElementById('prod-desc').value.trim();
+
+      if (editId) {
+        const idx = appData.products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          appData.products[idx] = {
+            ...appData.products[idx],
+            name,
+            price,
+            mrp,
+            category,
+            desc,
+            image: appData.tempProductImg || appData.products[idx].image
+          };
+          showToast('Product Updated', `${name} price & details updated.`);
+        }
+      } else {
+        const newProd = {
+          id: 'prod-' + Date.now(),
+          name,
+          price,
+          mrp,
+          category,
+          desc,
+          image: appData.tempProductImg || 'https://placehold.co/600x450/0d9488/ffffff?text=Wellness+Product'
+        };
+        appData.products.unshift(newProd);
+        showToast('Product Uploaded', `${name} added to Wellness Store.`);
+      }
+
+      persistData();
+      resetProductForm();
+      renderAdminProductsList();
+      renderPublicStore();
+    }
+
+    function editProduct(prodId) {
+      const prod = appData.products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      document.getElementById('edit-prod-id').value = prod.id;
+      document.getElementById('prod-name').value = prod.name;
+      document.getElementById('prod-price').value = prod.price;
+      document.getElementById('prod-mrp').value = prod.mrp;
+      document.getElementById('prod-category').value = prod.category;
+      document.getElementById('prod-desc').value = prod.desc;
+      appData.tempProductImg = prod.image;
+
+      const prev = document.getElementById('prod-image-preview');
+      prev.src = prod.image;
+      prev.classList.remove('hidden');
+
+      document.getElementById('prod-form-heading').textContent = 'Edit Product Price & Details';
+      document.getElementById('prod-submit-btn').textContent = 'Save Updated Product';
+      document.getElementById('cancel-edit-prod-btn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProductForm() {
+      document.getElementById('edit-prod-id').value = '';
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-mrp').value = '';
+      document.getElementById('prod-category').value = '';
+      document.getElementById('prod-desc').value = '';
+      document.getElementById('prod-image-file').value = '';
+      appData.tempProductImg = '';
+
+      const prev = document.getElementById('prod-image-preview');
+      prev.src = '';
+      prev.classList.add('hidden');
+
+      document.getElementById('prod-form-heading').textContent = 'Add New Product (नया प्रोडक्ट जोड़ें)';
+      document.getElementById('prod-submit-btn').textContent = '+ Upload Product to Store';
+      document.getElementById('cancel-edit-prod-btn').classList.add('hidden');
+    }
+
+    function deleteProduct(prodId) {
+      appData.products = appData.products.filter(p => p.id !== prodId);
+      appData.cart = appData.cart.filter(c => c.id !== prodId);
+      persistData();
+      renderAdminProductsList();
+      renderPublicStore();
+      updateCartBadge();
+      showToast('Product Deleted', 'Item removed from store.');
+    }
+
+    function renderAdminProductsList() {
+      const container = document.getElementById('admin-products-list');
+      document.getElementById('admin-prod-count').textContent = appData.products.length;
+
+      if (!appData.products.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">No products uploaded yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = appData.products.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image}" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-200 shrink-0" onerror="this.src='https://placehold.co/150x150/0d9488/ffffff?text=Product'" />
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase text-brand-700">${p.category}</span>
+              <h4 class="text-sm font-bold text-slate-900 truncate">${p.name}</h4>
+              <p class="text-xs font-extrabold text-slate-800">₹${p.price} <span class="text-slate-400 line-through font-normal">₹${p.mrp}</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs">
+              Edit
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPublicStore() {
+      const grid = document.getElementById('public-products-grid');
+      const catContainer = document.getElementById('store-category-filters');
+      const query = (document.getElementById('store-search')?.value || '').toLowerCase();
+
+      // Dynamic categories
+      const categories = ['All', ...new Set(appData.products.map(p => p.category))];
+      catContainer.innerHTML = categories.map(cat => `
+        <button onclick="setStoreCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold shrink-0 ${appData.activeStoreCategory === cat ? 'bg-brand-600 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}">
+          ${cat}
+        </button>
+      `).join('');
+
+      const filtered = appData.products.filter(p => {
+        const matchCat = appData.activeStoreCategory === 'All' || p.category === appData.activeStoreCategory;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">No products found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const inCart = appData.cart.find(c => c.id === p.id);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col overflow-hidden">
+            <div onclick="openProductDetailModal('${p.id}')" class="h-44 bg-slate-100 relative cursor-pointer group overflow-hidden">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://placehold.co/600x450/0d9488/ffffff?text=Wellness+Product'" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[10px] font-bold">${p.category}</span>
+              <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-[10px] font-bold shadow-xs">View Details</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 onclick="openProductDetailModal('${p.id}')" class="font-bold text-slate-900 text-base leading-snug cursor-pointer hover:text-brand-700">${p.name}</h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.desc}</p>
+              </div>
+              <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-lg font-extrabold text-slate-900">₹${p.price}</span>
+                  ${p.mrp > p.price ? `<span class="text-xs text-slate-400 line-through ml-1">₹${p.mrp}</span>` : ''}
+                </div>
+                ${inCart ? `
+                  <div class="flex items-center gap-1.5 bg-brand-50 border border-brand-200 rounded-xl px-2 py-1">
+                    <button onclick="changeCartQty('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-white text-brand-800 font-bold shadow-xs">-</button>
+                    <span class="text-xs font-bold text-brand-900 w-4 text-center">${inCart.qty}</span>
+                    <button onclick="changeCartQty('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-brand-600 text-white font-bold">+</button>
+                  </div>
+                ` : `
+                  <button onclick="addProductToCart('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-xs">
+                    + Add to Cart
+                  </button>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setStoreCategory(cat) {
+      appData.activeStoreCategory = cat;
+      renderPublicStore();
+    }
+
+    function openProductDetailModal(prodId) {
+      const prod = appData.products.find(p => p.id === prodId);
+      if (!prod) return;
+      document.getElementById('modal-prod-img').src = prod.image;
+      document.getElementById('modal-prod-cat').textContent = prod.category;
+      document.getElementById('modal-prod-title').textContent = prod.name;
+      document.getElementById('modal-prod-price').textContent = `₹${prod.price}`;
+      document.getElementById('modal-prod-mrp').textContent = prod.mrp > prod.price ? `₹${prod.mrp}` : '';
+      document.getElementById('modal-prod-desc').textContent = prod.desc;
+      document.getElementById('modal-add-cart-btn').onclick = () => {
+        addProductToCart(prod.id);
+        closeProductDetailModal();
+      };
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    // ==================== GALLERY MANAGER ====================
+    function handleGalleryImageSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appData.tempGalleryImg = e.target.result;
+        const prev = document.getElementById('gal-preview');
+        prev.src = e.target.result;
+        prev.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addGalleryPhoto(e) {
+      e.preventDefault();
+      const title = document.getElementById('gal-title').value.trim();
+      if (!appData.tempGalleryImg) return;
+
+      appData.gallery.unshift({
+        id: 'gal-' + Date.now(),
+        title,
+        image: appData.tempGalleryImg
+      });
+
+      persistData();
+      document.getElementById('gal-title').value = '';
+      document.getElementById('gal-file').value = '';
+      appData.tempGalleryImg = '';
+      document.getElementById('gal-preview').classList.add('hidden');
+
+      renderAdminGalleryList();
+      renderPublicGallery();
+      showToast('Photo Added', 'New image uploaded to Clinic Gallery.');
+    }
+
+    function deleteGalleryPhoto(galId) {
+      appData.gallery = appData.gallery.filter(g => g.id !== galId);
+      persistData();
+      renderAdminGalleryList();
+      renderPublicGallery();
+      showToast('Photo Removed', 'Image deleted from gallery.');
+    }
+
+    function renderAdminGalleryList() {
+      const container = document.getElementById('admin-gallery-list');
+      document.getElementById('admin-gal-count').textContent = appData.gallery.length;
+
+      container.innerHTML = appData.gallery.map(g => `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slate-50 flex flex-col">
+          <img src="${g.image}" alt="${g.title}" class="w-full h-32 object-cover" />
+          <div class="p-2.5 flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-slate-800 truncate">${g.title}</p>
+            <button onclick="deleteGalleryPhoto('${g.id}')" class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 font-bold text-[11px] shrink-0">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPublicGallery() {
+      const grid = document.getElementById('public-gallery-grid');
+      if (!appData.gallery.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 text-sm">Gallery is empty. Upload photos from Admin Panel.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appData.gallery.map(g => `
+        <div onclick="openLightbox('${g.id}')" class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer">
+          <div class="h-56 overflow-hidden bg-slate-100">
+            <img src="${g.image}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <h3 class="font-bold text-slate-900 text-sm">${g.title}</h3>
+            <span class="text-xs text-brand-700 font-semibold">Zoom →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(galId) {
+      const item = appData.gallery.find(g => g.id === galId);
+      if (!item) return;
+      document.getElementById('lightbox-img').src = item.image;
+      document.getElementById('lightbox-caption').textContent = item.title;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // ==================== CART & CHECKOUT ====================
+    function addProductToCart(prodId) {
+      const prod = appData.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const existing = appData.cart.find(c => c.id === prodId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appData.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      persistData();
+      updateCartBadge();
+      renderPublicStore();
+      showToast('Added to Cart', `${prod.name} added to your cart.`);
+    }
+
+    function changeCartQty(prodId, delta) {
+      const idx = appData.cart.findIndex(c => c.id === prodId);
+      if (idx === -1) return;
+      appData.cart[idx].qty += delta;
+      if (appData.cart[idx].qty <= 0) {
+        appData.cart.splice(idx, 1);
+      }
+      persistData();
+      updateCartBadge();
+      renderPublicStore();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalQty = appData.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count-badge').textContent = totalQty;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-backdrop');
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function renderCartDrawer() {
+      const list = document.getElementById('cart-items-list');
+      const footer = document.getElementById('cart-footer');
+
+      if (!appData.cart.length) {
+        list.innerHTML = `
+          <div class="text-center py-16 space-y-2">
+            <p class="font-bold text-slate-800">Aapka Cart Khali Hai</p>
+            <p class="text-xs text-slate-500">Wellness Store se products add karein.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let total = 0;
+      list.innerHTML = appData.cart.map(item => {
+        const sub = item.price * item.qty;
+        total += sub;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-white">
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-slate-900 truncate">${item.name}</h4>
+              <p class="text-xs text-slate-500">₹${item.price} × ${item.qty} = <strong class="text-slate-900">₹${sub}</strong></p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">-</button>
+              <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total-amount').textContent = `₹${total}`;
+    }
+
+    function submitStoreOrder(e) {
+      e.preventDefault();
+      if (!appData.cart.length) return;
+
+      const total = appData.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const order = {
+        id: 'ORD-' + Math.floor(10000 + Math.random() * 90000),
+        customer: document.getElementById('ord-name').value.trim(),
+        phone: document.getElementById('ord-phone').value.trim(),
+        delivery: document.getElementById('ord-delivery').value,
+        payment: document.getElementById('ord-payment').value,
+        address: document.getElementById('ord-address').value.trim() || 'Clinic Pickup',
+        items: appData.cart.map(i => `${i.name} (x${i.qty})`).join(', '),
+        total,
+        date: new Date().toLocaleDateString('en-IN')
+      };
+
+      appData.orders.unshift(order);
+      appData.cart = [];
+      persistData();
+      updateCartBadge();
+      renderPublicStore();
+      toggleCart(false);
+      showToast('Order Placed!', `Order ID ${order.id} (₹${total}) received.`);
+    }
+
+    // ==================== APPOINTMENT & REGISTRATION ====================
+    function submitAppointment(e) {
+      e.preventDefault();
+      const apt = {
+        id: 'APT-' + Math.floor(100 + Math.random() * 900),
+        name: document.getElementById('apt-name').value.trim(),
+        phone: document.getElementById('apt-phone').value.trim(),
+        dept: document.getElementById('apt-dept').value,
+        date: document.getElementById('apt-date').value,
+        slot: document.getElementById('apt-slot').value,
+        notes: document.getElementById('apt-notes').value.trim()
+      };
+
+      appData.appointments.unshift(apt);
+      persistData();
+
+      document.getElementById('apt-empty-state').classList.add('hidden');
+      document.getElementById('apt-confirmed-card').classList.remove('hidden');
+      document.getElementById('slip-apt-id').textContent = apt.id;
+      document.getElementById('slip-apt-name').textContent = apt.name;
+      document.getElementById('slip-apt-phone').textContent = apt.phone;
+      document.getElementById('slip-apt-time').textContent = `${apt.date} | ${apt.slot}`;
+      document.getElementById('slip-apt-dept').textContent = apt.dept;
+
+      const waMsg = encodeURIComponent(`Hello ${appData.settings.clinicName},\nAppointment Booking:\n*Token:* ${apt.id}\n*Name:* ${apt.name}\n*Dept:* ${apt.dept}\n*Date & Slot:* ${apt.date} (${apt.slot})`);
+      document.getElementById('slip-wa-btn').href = `https://wa.me/${appData.settings.whatsapp}?text=${waMsg}`;
+
+      showToast('Appointment Booked!', `Token ${apt.id} confirmed.`);
+    }
+
+    function submitRegistration(e) {
+      e.preventDefault();
+      const pat = {
+        id: 'HWP-' + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById('reg-name').value.trim(),
+        age: document.getElementById('reg-age').value.trim(),
+        gender: document.getElementById('reg-gender').value,
+        phone: document.getElementById('reg-phone').value.trim(),
+        blood: document.getElementById('reg-blood').value,
+        address: document.getElementById('reg-address').value.trim(),
+        history: document.getElementById('reg-history').value.trim() || 'None',
+        date: new Date().toLocaleDateString('en-IN')
+      };
+
+      appData.patients.unshift(pat);
+      persistData();
+
+      document.getElementById('reg-card-id').textContent = pat.id;
+      document.getElementById('reg-card-name').textContent = pat.name;
+      document.getElementById('reg-card-age').textContent = `${pat.age}Y / ${pat.gender}`;
+      document.getElementById('reg-card-blood').textContent = pat.blood;
+      document.getElementById('reg-card-phone').textContent = pat.phone;
+      document.getElementById('reg-card-address').textContent = pat.address;
+
+      // Auto-fill appointment & order forms
+      document.getElementById('apt-name').value = pat.name;
+      document.getElementById('apt-phone').value = pat.phone;
+      document.getElementById('ord-name').value = pat.name;
+      document.getElementById('ord-phone').value = pat.phone;
+      document.getElementById('ord-address').value = pat.address;
+
+      showToast('Registration Done!', `Patient ID ${pat.id} generated.`);
+    }
+
+    // ==================== ADMIN RECORDS VIEWER ====================
+    function renderAdminRecords() {
+      document.getElementById('admin-rec-apt-count').textContent = appData.appointments.length;
+      document.getElementById('admin-rec-pat-count').textContent = appData.patients.length;
+      document.getElementById('admin-rec-ord-count').textContent = appData.orders.length;
+
+      document.getElementById('admin-rec-apts').innerHTML = appData.appointments.length
+        ? appData.appointments.map(a => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex justify-between font-bold text-brand-800"><span>${a.id}</span><span>${a.date}</span></div>
+              <p class="font-bold text-slate-900">${a.name} (${a.phone})</p>
+              <p class="text-slate-600">${a.dept}</p>
+              <p class="text-slate-500">Slot: ${a.slot}</p>
+            </div>
+          `).join('')
+        : `<p class="text-slate-400 text-center py-6">No appointments yet.</p>`;
+
+      document.getElementById('admin-rec-pats').innerHTML = appData.patients.length
+        ? appData.patients.map(p => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex justify-between font-bold text-teal-800"><span>${p.id}</span><span>${p.blood}</span></div>
+              <p class="font-bold text-slate-900">${p.name} (${p.age}Y, ${p.gender})</p>
+              <p class="text-slate-600">Mob: ${p.phone}</p>
+              <p class="text-slate-500">${p.address}</p>
+            </div>
+          `).join('')
+        : `<p class="text-slate-400 text-center py-6">No registered patients yet.</p>`;
+
+      document.getElementById('admin-rec-ords').innerHTML = appData.orders.length
+        ? appData.orders.map(o => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+              <div class="flex justify-between font-bold text-amber-800"><span>${o.id}</span><span>₹${o.total}</span></div>
+              <p class="font-bold text-slate-900">${o.customer} (${o.phone})</p>
+              <p class="text-slate-600">${o.items}</p>
+              <p class="text-slate-500">${o.delivery} • ${o.payment}</p>
+            </div>
+          `).join('')
+        : `<p class="text-slate-400 text-center py-6">No orders yet.</p>`;
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date().toISOString().split('T')[0];
+      const aptDate = document.getElementById('apt-date');
+      if (aptDate) {
+        aptDate.min = today;
+        aptDate.value = today;
+      }
+      applyClinicSettingsToUI();
+      renderPublicStore();
+      renderPublicGallery();
+      updateCartBadge();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
